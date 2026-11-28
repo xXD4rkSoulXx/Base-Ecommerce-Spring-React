@@ -22,6 +22,7 @@ export const NavBar = () => {
   const canAccessAdmin = usePermission('DASHBOARD_READ')
 
   const navItems: NavItem[] = [
+    { to: '/', label: 'Home' },
     { to: '/shop', label: 'Shop' },
     { to: '/about', label: 'About' },
     ...(canAccessAdmin ? [{ to: '/admin', label: 'Admin' }] : [])

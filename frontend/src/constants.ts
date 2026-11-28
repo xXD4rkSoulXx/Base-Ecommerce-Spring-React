@@ -7,6 +7,10 @@ export const CONTACT_EMAIL = 'support@velociti.demo'
 
 export const MAIN_CONTENT_ID = 'main-content'
 
+export const SERVER_SLOW_AFTER_MS = 4000
+export const SERVER_RETRY_DELAY_MS = 3000
+export const SERVER_MAX_RETRIES = 3
+
 export const LEGAL_LAST_UPDATED = 'November 28, 2026'
 
 export const MAX_CART_ITEM_QUANTITY = 10

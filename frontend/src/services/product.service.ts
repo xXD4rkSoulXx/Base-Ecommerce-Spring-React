@@ -11,14 +11,8 @@ import type { ReviewResponse } from '@/types/review'
 
 export const productService = {
   getProducts: async (request: ProductShopRequest) => {
-    const { category, ...restParams } = request
-    const categoryParam = category === 'ALL' ? undefined : category
-
     const response = await api.get<PageResponse<ProductResponse>>('/api/products', {
-      params: {
-        category: categoryParam,
-        ...restParams
-      }
+      params: request
     })
 
     return response.data
