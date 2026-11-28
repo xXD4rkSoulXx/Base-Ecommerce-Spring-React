@@ -1,10 +1,15 @@
 import { delay, http, HttpResponse } from 'msw'
-import { beforeEach, describe, expect, it } from 'vitest'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { hasSessionHint } from '@/lib/sessionHint'
 import { refreshAuth } from '@/lib/refreshAuth'
 import { useAuthStore } from '@/store/useAuthStore'
 import { buildUser } from '@/test/builders'
 import { apiUrl, server } from '@/test/server'
+
+vi.mock('@/constants', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('@/constants')>()),
+  SERVER_RETRY_DELAY_MS: 1
+}))
 
 const initialState = useAuthStore.getInitialState()
 const user = buildUser()
@@ -96,6 +101,24 @@ describe('refreshAuth', () => {
     await refreshAuth()
 
     expect(refreshCalls).toBe(2)
+    expect(useAuthStore.getState().accessToken).toBe('new-token')
+  })
+
+  it('tries again when the server is still waking up and then stores the session', async () => {
+    let calls = 0
+    server.use(
+      http.post(apiUrl('/api/auth/refresh'), () => {
+        calls += 1
+
+        return calls === 1
+          ? new HttpResponse(null, { status: 502 })
+          : HttpResponse.json({ user, accessToken: 'new-token' })
+      })
+    )
+
+    await refreshAuth()
+
+    expect(calls).toBe(2)
     expect(useAuthStore.getState().accessToken).toBe('new-token')
   })
 })

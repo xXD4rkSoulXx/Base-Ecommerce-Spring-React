@@ -5,10 +5,10 @@
   },
   "entries": [
     {
-      "identifier": "urn:air:example.com:api:store-catalog",
+      "identifier": "urn:air:velo-citi.vercel.app:api:store-catalog",
       "displayName": "VELO_CITI store catalog API",
       "type": "application/openapi+json",
-      "url": "https://example.com/openapi.json",
+      "url": "https://velo-citi.vercel.app/openapi.json",
       "description": "Browse and search the VELO_CITI product catalog: products, details, reviews, deals and best sellers.",
       "representativeQueries": [
         "search streetwear products",

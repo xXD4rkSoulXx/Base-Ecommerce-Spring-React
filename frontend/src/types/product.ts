@@ -11,7 +11,7 @@ export type ProductColor = Schema<'ProductSkuDetailsResponse'>['color']
 export type ProductSort = 'recent' | 'price_asc' | 'price_desc' | 'best_sellers' | 'top_rated' | 'discount'
 
 export interface ProductShopRequest {
-  category?: ProductCategory | 'ALL'
+  category?: ProductCategory
   page?: number
   size?: number
   sortBy?: ProductSort

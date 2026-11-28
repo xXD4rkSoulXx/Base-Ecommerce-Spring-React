@@ -6,3 +6,5 @@ Disallow: /checkout
 Disallow: /checkout/success
 Disallow: /wishlist
 Disallow: /cart
+
+Sitemap: https://velo-citi.vercel.app/sitemap.xml

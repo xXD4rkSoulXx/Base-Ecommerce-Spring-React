@@ -1,5 +1,6 @@
 import axios, { type AxiosError, type InternalAxiosRequestConfig } from 'axios'
 import { refreshAuth } from '@/lib/refreshAuth'
+import { trackServerStatus } from '@/lib/serverStatus'
 import { useAuthStore } from '@/store/useAuthStore'
 
 export const api = axios.create({
@@ -10,6 +11,8 @@ export const api = axios.create({
   },
   withCredentials: true
 })
+
+trackServerStatus(api)
 
 api.interceptors.request.use((config) => {
   const token = useAuthStore.getState().accessToken
