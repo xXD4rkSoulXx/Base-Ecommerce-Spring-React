@@ -75,7 +75,11 @@ const GROUPS: Group[] = [
     labels: ['Pending returns', 'Returns to handle'],
     endpoints: ['pending-returns', 'returns-to-handle']
   },
-  { permission: 'STOCK_READ', labels: ['Low stock variants', 'Lowest stock'], endpoints: ['low-stock', 'lowest-stock'] },
+  {
+    permission: 'STOCK_READ',
+    labels: ['Low stock variants', 'Lowest stock'],
+    endpoints: ['low-stock', 'lowest-stock']
+  },
   { permission: 'PRODUCTS_READ', labels: ['Top products (units sold)'], endpoints: ['top-products'] },
   { permission: 'DISCOUNTS_READ', labels: ['Most used discount codes'], endpoints: ['top-discount-codes'] },
   { permission: 'CUSTOMERS_READ', labels: ['New customers'], endpoints: ['customers'] },
@@ -100,15 +104,13 @@ const mockDashboard = (failing: string[] = []) =>
     })
   )
 
-const signIn = (permissions: Permission[]) =>
-  useAuthStore.getState().setAuth(buildUser({ permissions }), 'token')
+const signIn = (permissions: Permission[]) => useAuthStore.getState().setAuth(buildUser({ permissions }), 'token')
 
 const renderPage = (entry = '/admin') => renderWithProviders(<AdminDashboard />, [entry])
 
 const requestedEndpoints = () => [...new Set(requests.map((request) => request.endpoint))].sort()
 
-const expectShown = (labels: string[]) =>
-  labels.forEach((label) => expect(screen.getByText(label)).toBeInTheDocument())
+const expectShown = (labels: string[]) => labels.forEach((label) => expect(screen.getByText(label)).toBeInTheDocument())
 
 const expectHidden = (labels: string[]) =>
   labels.forEach((label) => expect(screen.queryByText(label)).not.toBeInTheDocument())
