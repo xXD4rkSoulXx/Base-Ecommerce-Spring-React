@@ -83,12 +83,20 @@
     border-color: var(--color-border);
   }
 
+  html {
+    scrollbar-gutter: stable;
+  }
+
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
     font-family: var(--font-body);
     -webkit-font-smoothing: antialiased;
     font-feature-settings: 'ss01', 'cv01';
+  }
+
+  body:has(dialog[open]) {
+    overflow: hidden;
   }
 
   ::selection {
