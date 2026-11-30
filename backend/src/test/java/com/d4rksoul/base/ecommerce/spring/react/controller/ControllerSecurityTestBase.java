@@ -48,7 +48,7 @@ import static org.mockito.Mockito.when;
 @Import({SecurityConfig.class, CorsConfig.class})
 @EnableConfigurationProperties({StorageProperties.class, CorsProperties.class})
 @TestPropertySource(properties = "CORS_ALLOWED_ORIGINS=http://localhost:5173")
-abstract class ControllerSecurityTestBase {
+public abstract class ControllerSecurityTestBase {
 
     @Autowired
     protected MockMvc mockMvc;

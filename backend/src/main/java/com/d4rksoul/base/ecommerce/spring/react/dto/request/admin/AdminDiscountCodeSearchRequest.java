@@ -8,14 +8,14 @@ public record AdminDiscountCodeSearchRequest(
 
     Boolean active,
 
-    int page,
+    Integer page,
 
-    int size
+    Integer size
 ) {
 
     public AdminDiscountCodeSearchRequest {
         q = q == null || q.isBlank() ? null : q.trim();
-        page = Math.max(page, 0);
-        size = Math.clamp(size, 1, 50);
+        page = (page == null) ? 0 : Math.max(page, 0);
+        size = (size == null) ? 10 : Math.clamp(size, 1, 50);
     }
 }
