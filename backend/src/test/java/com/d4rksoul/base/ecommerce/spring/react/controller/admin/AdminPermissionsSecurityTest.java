@@ -1,5 +1,6 @@
-package com.d4rksoul.base.ecommerce.spring.react.controller;
+package com.d4rksoul.base.ecommerce.spring.react.controller.admin;
 
+import com.d4rksoul.base.ecommerce.spring.react.controller.ControllerSecurityTestBase;
 import com.d4rksoul.base.ecommerce.spring.react.enums.Permission;
 import com.d4rksoul.base.ecommerce.spring.react.enums.UserRole;
 import org.junit.jupiter.api.AfterEach;

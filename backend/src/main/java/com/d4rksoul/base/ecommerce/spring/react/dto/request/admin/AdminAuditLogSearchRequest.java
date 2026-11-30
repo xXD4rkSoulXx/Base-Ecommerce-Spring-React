@@ -12,13 +12,13 @@ public record AdminAuditLogSearchRequest(
 
     AuditAction action,
 
-    int page,
+    Integer page,
 
-    int size
+    Integer size
 ) {
 
     public AdminAuditLogSearchRequest {
-        page = Math.max(page, 0);
-        size = size == 0 ? 20 : Math.clamp(size, 1, 100);
+        page = (page == null) ? 0 : Math.max(page, 0);
+        size = (size == null || size == 0) ? 20 : Math.clamp(size, 1, 100);
     }
 }

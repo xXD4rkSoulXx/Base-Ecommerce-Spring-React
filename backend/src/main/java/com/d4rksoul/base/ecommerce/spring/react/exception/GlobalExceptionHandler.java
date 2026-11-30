@@ -10,11 +10,13 @@ import org.springframework.validation.FieldError;
 import org.springframework.web.HttpMediaTypeNotSupportedException;
 import org.springframework.web.HttpRequestMethodNotSupportedException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
+import org.springframework.web.bind.MissingRequestHeaderException;
 import org.springframework.web.bind.MissingServletRequestParameterException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 import org.springframework.web.multipart.MaxUploadSizeExceededException;
+import org.springframework.web.multipart.support.MissingServletRequestPartException;
 import org.springframework.web.servlet.resource.NoResourceFoundException;
 
 import java.time.Instant;
@@ -51,7 +53,10 @@ public class GlobalExceptionHandler {
     }
 
     @ExceptionHandler({
-        MethodArgumentTypeMismatchException.class, MissingServletRequestParameterException.class
+        MethodArgumentTypeMismatchException.class,
+        MissingServletRequestParameterException.class,
+        MissingRequestHeaderException.class,
+        MissingServletRequestPartException.class
     })
     public ResponseEntity<ApiError> handleInvalidParameter() {
         return buildResponse(HttpStatus.BAD_REQUEST, "Invalid request parameter");
